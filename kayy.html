@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eid Gift for Kayievvvv</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Amiri&display=swap');
+
+        :root {
+            --gold: #FFD700;
+            --light-gold: #fff8dc;
+            --book-pink: #ff69b4; 
+            --dark-pink: #c71585; 
+            --book-width: 85vw;
+            --book-height: 110vw; 
+            --max-book-width: 350px;
+            --max-book-height: 450px;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: #1a0a1a; 
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- BACKGROUND --- */
+        #bg-video {
+            position: fixed; inset: 0;
+            z-index: -3; opacity: 0.5;
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        #bg-overlay {
+            position: fixed; inset: 0;
+            background: linear-gradient(135deg, rgba(255, 192, 203, 0.3), rgba(0, 0, 0, 0.5));
+            z-index: -1;
+        }
+
+        /* --- TEKS BERJALAN --- */
+        .marquee {
+            position: fixed; bottom: 0; width: 100%;
+            background: rgba(199, 21, 133, 0.7);
+            color: var(--light-gold); padding: 10px 0;
+            font-size: 0.75rem; z-index: 5; overflow: hidden;
+            white-space: nowrap; border-top: 2px solid var(--gold);
+        }
+
+        .marquee span {
+            display: inline-block; padding-left: 100%;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; inset: 0; z-index: 999;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            background: rgba(26, 10, 26, 0.95);
+            transition: 1s; color: white; text-align: center;
+        }
+
+        .btn-open {
+            margin-top: 25px; padding: 15px 40px;
+            background: white; border: 2px solid var(--dark-pink);
+            color: var(--dark-pink); cursor: pointer;
+            border-radius: 50px; font-weight: bold;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.7);
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        /* --- BUKU --- */
+        .book-container {
+            display: none; perspective: 2000px;
+            width: var(--book-width); height: var(--book-height);
+            max-width: var(--max-book-width); max-height: var(--max-book-height);
+            position: relative; transition: transform 0.8s, opacity 1s;
+            z-index: 2;
+        }
+
+        .book { width: 100%; height: 100%; transform-style: preserve-3d; }
+
+        .page {
+            position: absolute; width: 100%; height: 100%;
+            top: 0; left: 0; transform-origin: left;
+            transform-style: preserve-3d; transition: transform 1.2s;
+            cursor: pointer;
+        }
+
+        .front, .back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            border-radius: 0 10px 10px 0; padding: 15px;
+            box-sizing: border-box; background: #fff;
+            box-shadow: inset 3px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .back { transform: rotateY(180deg); border-radius: 10px 0 0 10px; }
+        .page.flipped { transform: rotateY(-180deg); }
+
+        .cover-front { 
+            background: linear-gradient(135deg, var(--book-pink), var(--dark-pink));
+            color: white; border: 2px solid #fff;
+        }
+        .cover-back { background: var(--dark-pink); color: white; }
+
+        .photo {
+            width: 90%; height: 70%;
+            object-fit: cover; border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: #eee;
+        }
+
+        .caption {
+            font-family: 'Great Vibes', cursive; font-size: 1.5rem;
+            margin-top: 10px; color: var(--dark-pink); text-align: center;
+        }
+
+        #p1 { z-index: 4; } #p2 { z-index: 3; } #p3 { z-index: 2; }
+        .page.flipped { z-index: 10 !important; }
+
+        /* --- POPUP THR --- */
+        #barcodePopup {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9);
+            z-index: 1000; display: none; justify-content: center; align-items: center;
+            backdrop-filter: blur(8px); padding: 20px;
+        }
+
+        #barcodePopup.show { display: flex; }
+
+        .popup-content {
+            background: white; padding: 25px; border-radius: 20px;
+            text-align: center; width: 85%; max-width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .barcode-frame {
+            width: 180px; height: 180px; margin: 15px auto;
+            border: 3px dashed var(--book-pink); padding: 5px;
+            overflow: hidden;
+        }
+
+        .barcode-frame img { width: 100%; height: 100%; object-fit: contain; }
+
+        .btn-close-popup {
+            margin-top: 10px; padding: 10px 30px; 
+            background: var(--dark-pink); color: white; 
+            border: none; border-radius: 25px; 
+            font-weight: bold; cursor: pointer;
+        }
+
+        /* --- PARTICLES --- */
+        .particle { position: absolute; pointer-events: none; animation: fall linear infinite; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="eid-music" loop preload="auto">
+        <source src="Backsound Hari Raya Idul Fitri (Lebaran) - Trisya Music (1).mp3" type="audio/mpeg">
+    </audio>
+
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-waving-ramadan-kareem-and-eid-mubarak-greeting-animation-41584-large.mp4" type="video/mp4">
+    </video>
+    <div id="bg-overlay"></div>
+
+    <div class="marquee">
+        <span>✨ SELAMAT HARI RAYA IDUL FITRI 1445 H ✨ MOHON MAAF LAHIR DAN BATIN ✨ KHUSUS BUAT KAYIEVVVV ✨ SEMOGA BAHAGIA SELALU ✨</span>
+    </div>
+
+    <div id="preloader">
+        <div id="fireworks-container" style="position: absolute; inset: 0; z-index: -1;"></div>
+        <h1 style="font-family: 'Amiri', serif; font-size: 3rem; color: var(--gold); margin: 0;">عيد مبارك</h1>
+        <h2 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem; margin: 0;">Special Gift</h2>
+        <p>FOR KAYIEVVVV 🌸</p>
+        <button class="btn-open" onclick="openBook()">BUKA HADIAH ✨</button>
+    </div>
+
+    <div class="book-container" id="bookContainer">
+        <div class="book">
+            <div id="p1" class="page" onclick="handleFlip(1)">
+                <div class="front cover-front">
+                    <h2 style="font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Eid Mubarak</h2>
+                    <p>Klik untuk Buka 💖</p>
+                </div>
+                <div class="back">
+                    <img src="WhatsApp Image 2026-03-20 at 9.41.04 PM.jpeg" class="photo">
+                    <p class="caption">Momen Spesial</p>
+                </div>
+            </div>
+
+            <div id="p2" class="page" onclick="handleFlip(2)">
+                <div class="front">
+                    <img src="WhatsApp Image 2026-03-20 at 9.41.21 PM.jpeg" class="photo">
+                    <p class="caption">Ceria Bersama</p>
+                </div>
+                <div class="back">
+                    <img src="WhatsApp Image 2026-03-20 at 9.42.13 PM.jpeg" class="photo">
+                    <p class="caption">Kenangan Indah</p>
+                </div>
+            </div>
+
+            <div id="p3" class="page" onclick="handleFlip(3)">
+                <div class="front">
+                    <img src="WhatsApp Image 2026-02-14 at 1.33.15 AM.jpeg" class="photo">
+                    <p class="caption">Love you Kayievvvv</p>
+                </div>
+                <div class="back cover-back">
+                    <h2 style="font-family: 'Great Vibes', cursive; font-size: 2rem;">Happy Eid!</h2>
+                    <p>🌸 Selamanya 🌸</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="barcodePopup">
+        <div class="popup-content">
+            <h2 style="font-family: 'Great Vibes', cursive; color: var(--dark-pink); font-size: 2rem; margin: 0;">Hadiah THR 🎁</h2>
+            <div class="barcode-frame">
+                <img src="WhatsApp Image 2026-03-20 at 11.29.15 PM.jpeg">
+            </div>
+            <button class="btn-close-popup" onclick="closePopup()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('eid-music');
+        
+        function openBook() {
+            // Memaksa load lagu agar siap diputar
+            music.load(); 
+            
+            // Mencoba putar musik
+            let playPromise = music.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    console.log("Musik berhasil diputar!");
+                }).catch(error => {
+                    console.log("Gagal putar otomatis, mencoba cara manual.");
+                    // Jika gagal, putar lagi saat klik halaman pertama
+                });
+            }
+
+            document.getElementById('preloader').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('preloader').style.display = 'none';
+                document.getElementById('bookContainer').style.display = 'block';
+                setTimeout(() => { document.getElementById('bookContainer').style.opacity = '1'; }, 50);
+            }, 1000);
+        }
+
+        let openPages = 0;
+        function handleFlip(num) {
+            // Backup: Putar musik jika tadi sempat gagal saat klik preloader
+            if (music.paused) music.play();
+
+            const page = document.getElementById('p' + num);
+            const container = document.getElementById('bookContainer');
+            const currentWidth = container.offsetWidth;
+
+            if (page.classList.contains('flipped')) {
+                page.classList.remove('flipped');
+                openPages--;
+                if (num === 3) closePopup();
+                setTimeout(() => { page.style.zIndex = 4 - num; }, 500);
+            } else {
+                page.classList.add('flipped');
+                page.style.zIndex = 10 + num;
+                openPages++;
+                if (num === 3) setTimeout(showPopup, 1200);
+            }
+
+            container.style.transform = openPages > 0 ? `translateX(${currentWidth / 2}px)` : 'translateX(0px)';
+        }
+
+        function showPopup() { document.getElementById('barcodePopup').classList.add('show'); }
+        function closePopup() { document.getElementById('barcodePopup').classList.remove('show'); }
+
+        // Particles
+        for (let i = 0; i < 40; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            p.style.background = Math.random() > 0.5 ? '#ffc0cb' : '#FFD700';
+            p.style.width = Math.random() * 8 + 5 + 'px';
+            p.style.height = p.style.width;
+            p.style.borderRadius = '50%';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = Math.random() * 3 + 3 + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(p);
+        }
+    </script>
+</body>
+</html>
